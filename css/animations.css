@@ -1,0 +1,237 @@
+/* ==========================================================================
+   Animations & Scroll Reveal Effects
+   ========================================================================== */
+
+/* ---------- Scroll Reveal ---------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered children */
+.scroll-reveal-children > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-children.revealed > *:nth-child(1) { transition-delay: 0s; }
+.scroll-reveal-children.revealed > *:nth-child(2) { transition-delay: 0.1s; }
+.scroll-reveal-children.revealed > *:nth-child(3) { transition-delay: 0.2s; }
+.scroll-reveal-children.revealed > *:nth-child(4) { transition-delay: 0.3s; }
+.scroll-reveal-children.revealed > *:nth-child(5) { transition-delay: 0.4s; }
+.scroll-reveal-children.revealed > *:nth-child(6) { transition-delay: 0.5s; }
+
+.scroll-reveal-children.revealed > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Hero Text Reveal ---------- */
+.reveal-text {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.reveal-text.delay-1 { animation-delay: 0.15s; }
+.reveal-text.delay-2 { animation-delay: 0.3s; }
+.reveal-text.delay-3 { animation-delay: 0.45s; }
+.reveal-text.delay-4 { animation-delay: 0.6s; }
+.reveal-text.delay-5 { animation-delay: 0.8s; }
+
+@keyframes revealUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Portfolio Item Entrance ---------- */
+.portfolio-item {
+  opacity: 0;
+  transform: translateY(30px) scale(0.98);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-item.revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.portfolio-item:nth-child(1) { transition-delay: 0s; }
+.portfolio-item:nth-child(2) { transition-delay: 0.08s; }
+.portfolio-item:nth-child(3) { transition-delay: 0.16s; }
+.portfolio-item:nth-child(4) { transition-delay: 0.24s; }
+.portfolio-item:nth-child(5) { transition-delay: 0.32s; }
+.portfolio-item:nth-child(6) { transition-delay: 0.40s; }
+.portfolio-item:nth-child(7) { transition-delay: 0.48s; }
+.portfolio-item:nth-child(8) { transition-delay: 0.56s; }
+.portfolio-item:nth-child(9) { transition-delay: 0.64s; }
+
+/* ---------- Image Hover Effects ---------- */
+.portfolio-item .portfolio-image svg,
+.portfolio-item .portfolio-image img {
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-item:hover .portfolio-image svg,
+.portfolio-item:hover .portfolio-image img {
+  transform: scale(1.08);
+}
+
+/* ---------- Parallax Float ---------- */
+.about-image-accent {
+  animation: floatAccent 6s ease-in-out infinite;
+}
+
+@keyframes floatAccent {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-5px, -8px); }
+}
+
+.about-experience-badge {
+  animation: floatBadge 4s ease-in-out infinite;
+}
+
+@keyframes floatBadge {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(3px, -6px); }
+}
+
+/* ---------- Service Card Hover Glow ---------- */
+.service-card::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, transparent, rgba(201, 169, 110, 0.1), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Gold Shimmer Effect ---------- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.btn-primary:hover {
+  background-image: linear-gradient(
+    90deg,
+    var(--color-gold) 0%,
+    var(--color-gold-light) 40%,
+    #f0e0b0 50%,
+    var(--color-gold-light) 60%,
+    var(--color-gold) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* ---------- Magnetic Cursor Effect Classes ---------- */
+.magnetic-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- Text Gradient Animate ---------- */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Lightbox Transitions ---------- */
+.lightbox-content {
+  transform: scale(0.9);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox.active .lightbox-content {
+  transform: scale(1);
+}
+
+/* ---------- Smooth Counter ---------- */
+.stat-number {
+  transition: color var(--transition-base);
+}
+
+/* ---------- Nav Link Hover Spread ---------- */
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  background: var(--color-gold);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity var(--transition-fast);
+}
+
+.nav-link.active::before {
+  opacity: 1;
+}
+
+/* ---------- Social Thumb Hover ---------- */
+.social-thumb {
+  transition: transform var(--transition-base);
+}
+
+.social-thumb:hover {
+  transform: scale(1.05);
+}
+
+/* ---------- Form Focus Ring ---------- */
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-text {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .portfolio-item {
+    opacity: 1;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
